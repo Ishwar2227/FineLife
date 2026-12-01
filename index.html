@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FineLife — /home/finelife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="desktop-frame">
+    <!-- Top OS Menu Bar -->
+    <header class="os-menubar">
+      <div class="menubar-left">
+        <span class="os-logo" aria-hidden="true">FL</span>
+        <span class="brand-name">FineLife</span>
+        <nav class="menubar-nav" aria-label="Workspace sections">
+          <a href="#characterWindow">Character</a>
+          <a href="#streakWindow">Streaks</a>
+          <a href="#createQuestWindow">New Task</a>
+          <a href="#pendingQuestsWindow">Quests</a>
+          <a href="#proofLogWindow">Today</a>
+        </nav>
+      </div>
+
+      <div class="menubar-center" id="menubarPath">
+        /home/finelife - level 1/22
+      </div>
+
+      <div class="menubar-right">
+        <span id="storageBadge" class="storage-badge" title="Where progress and proof files are saved">checking...</span>
+        <span class="menubar-stat">Streak: <strong id="headerStreakValue">0 pts</strong></span>
+        <span class="menubar-stat">Today: <strong id="todayPointsValue">0 XP</strong></span>
+        <span class="menubar-stat">Total: <strong id="totalPointsValue">0 XP</strong></span>
+        <span id="liveClock" class="live-clock" aria-live="off">--:--</span>
+      </div>
+    </header>
+
+    <!-- Wallpaper Canvas with Sweeping Aqua Waves -->
+    <main class="desktop-canvas">
+      <div class="workspace-grid">
+        <!-- Left Column: Status Widget & Character Window -->
+        <aside class="left-column">
+          <!-- Compact Retro Meter Widget -->
+          <section class="window status-widget" aria-label="Character Vitals">
+            <div class="widget-top">
+              <div class="widget-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+                  <rect x="6" y="5" width="24" height="17" rx="2" fill="#B6D8D8" stroke="#1F2020" stroke-width="2"/>
+                  <path d="M12 12h4m4 0h4M13 16c2 2 8 2 10 0" stroke="#1F2020" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 24h28l-2 6H6l-2-6z" fill="#EFE8D5" stroke="#1F2020" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="widget-heading">
+                <div class="widget-level" id="characterTitle">Level 1 · Novice</div>
+                <div class="widget-sub" id="xpProgressLabel">0 / 40 XP to Level 2</div>
+              </div>
+              <span id="levelBadge" class="level-badge">LV 1/22</span>
+            </div>
+
+            <div class="meter-stack">
+              <div class="meter-row">
+                <span class="meter-label">xp</span>
+                <div
+                  class="meter-track"
+                  role="progressbar"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                  id="xpProgressBarTrack"
+                >
+                  <div class="meter-fill meter-teal" id="xpProgressBarFill"></div>
+                </div>
+                <span class="meter-val" id="xpPercentLabel">0%</span>
+              </div>
+
+              <div class="meter-row">
+                <span class="meter-label">lvl</span>
+                <div class="meter-track">
+                  <div class="meter-fill meter-mint" id="powerMeterFill" style="width: 5%"></div>
+                </div>
+                <span class="meter-val" id="powerMeterLabel">1/22</span>
+              </div>
+
+              <div class="meter-row">
+                <span class="meter-label">strk</span>
+                <div class="meter-track">
+                  <div class="meter-fill meter-peach" id="streakMeterFill" style="width: 0%"></div>
+                </div>
+                <span class="meter-val" id="streakMeterLabel">0d</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Character Window -->
+          <section class="window character-window" id="characterWindow" aria-label="Virtual Character">
+            <div class="window-titlebar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="window-title">/character/avatar</span>
+              <span class="window-spacer"></span>
+            </div>
+
+            <div class="window-body">
+              <div class="character-stage" id="characterStage">
+                <div class="stage-aura" id="stageAura"></div>
+                <div id="characterSvgContainer" class="character-svg-wrap" aria-live="polite"></div>
+                <div id="levelUpBanner" class="level-up-banner hidden" role="status">
+                  LEVEL UP! Evolution unlocked
+                </div>
+              </div>
+
+              <div class="info-box">
+                <h3>Physique &amp; Form</h3>
+                <p id="characterFormDesc">Level 1 baseline character. Ordinary build, plain attire, and zero abilities unlocked yet.</p>
+              </div>
+
+              <div class="info-box">
+                <h3>Unlocked Abilities</h3>
+                <ul id="abilitiesList" class="abilities-list"></ul>
+              </div>
+
+              <div class="info-box">
+                <div class="preview-header">
+                  <h3>December Roadmap (Lv 1–22)</h3>
+                  <button type="button" id="resetPreviewBtn" class="mini-link hidden">Back to Current</button>
+                </div>
+                <div class="tier-grid" id="tierPreviewPills"></div>
+                <p id="previewNotice" class="preview-notice hidden"></p>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Right Column: Streaks, Quest Creator, Pending, Today's Proof Log -->
+        <section class="right-column">
+          <!-- GitHub-Style Streak Window -->
+          <section class="window" id="streakWindow" aria-label="Daily Streak Calendar">
+            <div class="window-titlebar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="window-title">/life/streaks — github-style activity</span>
+              <span class="window-spacer"></span>
+            </div>
+
+            <div class="window-body">
+              <div class="streak-summary-bar">
+                <div class="streak-kpis">
+                  <div class="streak-kpi">
+                    <span class="kpi-label">Streak Points</span>
+                    <strong id="streakPointsTotal">0 pts</strong>
+                  </div>
+                  <div class="streak-kpi">
+                    <span class="kpi-label">Current Streak</span>
+                    <strong id="currentStreakValue">0 days</strong>
+                  </div>
+                  <div class="streak-kpi">
+                    <span class="kpi-label">Best Streak</span>
+                    <strong id="bestStreakValue">0 days</strong>
+                  </div>
+                </div>
+                <div class="streak-legend" aria-label="Activity intensity legend">
+                  <span>Less</span>
+                  <span class="legend-cell level-0" title="0 tasks"></span>
+                  <span class="legend-cell level-1" title="1 task"></span>
+                  <span class="legend-cell level-2" title="2 tasks"></span>
+                  <span class="legend-cell level-3" title="3-4 tasks"></span>
+                  <span class="legend-cell level-4" title="5+ tasks"></span>
+                  <span>More</span>
+                </div>
+              </div>
+
+              <div class="heatmap-scroll">
+                <div class="heatmap-months" id="heatmapMonths"></div>
+                <div class="heatmap-body">
+                  <div class="heatmap-weekdays" aria-hidden="true">
+                    <span></span>
+                    <span>Mon</span>
+                    <span></span>
+                    <span>Wed</span>
+                    <span></span>
+                    <span>Fri</span>
+                    <span></span>
+                  </div>
+                  <div class="heatmap-grid" id="streakHeatmapGrid" role="grid" aria-label="Daily streak blocks"></div>
+                </div>
+              </div>
+
+              <p class="heatmap-hint">
+                +1 streak point earned for each active day. Click any day block (e.g., 27 Nov) to view all tasks &amp; proof images from that day.
+              </p>
+            </div>
+          </section>
+
+          <!-- Add Task Window -->
+          <section class="window" id="createQuestWindow">
+            <div class="window-titlebar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="window-title">/quests/new-task</span>
+              <span class="window-spacer"></span>
+            </div>
+
+            <div class="window-body">
+              <form id="addTaskForm" class="task-form">
+                <div class="form-row">
+                  <div class="field field-grow">
+                    <label for="taskTitleInput">Task Name</label>
+                    <input
+                      id="taskTitleInput"
+                      type="text"
+                      placeholder="e.g., 45-min workout, Read 20 pages, Deep work 2h"
+                      maxlength="120"
+                      required
+                    />
+                  </div>
+
+                  <div class="field field-category">
+                    <label for="taskCategorySelect">Category</label>
+                    <select id="taskCategorySelect">
+                      <option value="Fitness">Fitness</option>
+                      <option value="Focus">Focus</option>
+                      <option value="Learning">Learning</option>
+                      <option value="Health">Health</option>
+                      <option value="Life">Life</option>
+                    </select>
+                  </div>
+
+                  <div class="field field-points">
+                    <label for="taskPointsInput">Points (XP)</label>
+                    <input
+                      id="taskPointsInput"
+                      type="number"
+                      min="5"
+                      max="1000"
+                      step="5"
+                      value="25"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <div class="quick-points" aria-label="Quick point presets">
+                    <span class="muted-text">Presets:</span>
+                    <button type="button" class="chip" data-points="15">+15</button>
+                    <button type="button" class="chip" data-points="25">+25</button>
+                    <button type="button" class="chip" data-points="50">+50</button>
+                    <button type="button" class="chip" data-points="100">+100</button>
+                  </div>
+                  <button type="submit" class="btn btn-primary">+ Add Task</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Pending Tasks Window -->
+          <section class="window" id="pendingQuestsWindow">
+            <div class="window-titlebar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="window-title">/quests/pending (<span id="activeTaskCount">0</span>)</span>
+              <button id="loadSamplesBtn" type="button" class="titlebar-action">
+                + Samples
+              </button>
+            </div>
+
+            <div class="window-body">
+              <div id="activeTasksList" class="task-list"></div>
+              <div id="emptyActiveState" class="empty-state hidden">
+                <p>No pending tasks. Add a daily task above to start earning XP.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Today's Proof Log Window (auto-resets each new day while archiving into Streak blocks) -->
+          <section class="window" id="proofLogWindow">
+            <div class="window-titlebar">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <span class="window-title">/life/today-proof-log · <span id="todayLogDateLabel">Today</span> (<span id="completedTaskCount">0</span>)</span>
+              <span class="window-spacer"></span>
+            </div>
+
+            <div class="window-body">
+              <div id="completedTasksList" class="proof-log-list"></div>
+              <div id="emptyCompletedState" class="empty-state hidden">
+                <p>No proofs submitted yet today. Complete a task with an image or short note — at midnight, today's proofs wrap into your streak block and reset cleanly for tomorrow.</p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Subtle Desktop Shortcuts Column -->
+        <aside class="desktop-icons" aria-hidden="true">
+          <div class="desktop-icon">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <rect x="6" y="7" width="24" height="16" rx="2" fill="#EFE8D5" stroke="#1F2020" stroke-width="1.8"/>
+              <rect x="9" y="10" width="18" height="10" fill="#B6D8D8" stroke="#1F2020" stroke-width="1.4"/>
+              <path d="M4 25h28l-2 5H6l-2-5z" fill="#EFE8D5" stroke="#1F2020" stroke-width="1.8"/>
+            </svg>
+            <span>Character</span>
+          </div>
+          <div class="desktop-icon">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <rect x="6" y="7" width="24" height="22" rx="2" fill="#EFE8D5" stroke="#1F2020" stroke-width="1.8"/>
+              <rect x="10" y="12" width="4" height="4" fill="#A8DFB5" stroke="#1F2020" stroke-width="1.2"/>
+              <rect x="16" y="12" width="4" height="4" fill="#B6D8D8" stroke="#1F2020" stroke-width="1.2"/>
+              <rect x="22" y="12" width="4" height="4" fill="#E5A07D" stroke="#1F2020" stroke-width="1.2"/>
+              <rect x="10" y="19" width="4" height="4" fill="#B6D8D8" stroke="#1F2020" stroke-width="1.2"/>
+              <rect x="16" y="19" width="4" height="4" fill="#A8DFB5" stroke="#1F2020" stroke-width="1.2"/>
+            </svg>
+            <span>Streaks</span>
+          </div>
+          <div class="desktop-icon">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <path d="M9 8h18l-2 21H11L9 8z" fill="#EFE8D5" stroke="#1F2020" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M7 8h22" stroke="#1F2020" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="3.5" fill="#B6D8D8" stroke="#1F2020" stroke-width="1.5"/>
+            </svg>
+            <span>My Life</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- End-of-Day Proof Submission Modal -->
+  <div id="proofModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="proofModalTitle">
+    <div class="window modal-card">
+      <div class="window-titlebar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <span class="window-title" id="proofModalTitle">/quests/submit-proof</span>
+        <button id="closeProofModalBtn" type="button" class="titlebar-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="window-body">
+        <div class="modal-task-summary">
+          <span id="modalTaskName" class="modal-task-name"></span>
+          <span id="modalTaskPoints" class="points-pill">+0 XP</span>
+        </div>
+
+        <form id="proofForm" class="proof-form">
+          <div class="field">
+            <label for="proofDescriptionInput">Short Description (what did you complete?)</label>
+            <textarea
+              id="proofDescriptionInput"
+              rows="3"
+              maxlength="500"
+              placeholder="Write a brief note on what you accomplished today..."
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="proofImageInput">Proof Image (optional if description provided)</label>
+            <label for="proofImageInput" class="upload-dropzone" id="uploadDropzone">
+              <input id="proofImageInput" type="file" accept="image/*" class="sr-only" />
+              <span class="upload-text">Click to attach a photo or screenshot</span>
+              <span class="upload-hint">Resized locally in your browser</span>
+            </label>
+            <div id="imagePreviewWrap" class="image-preview-wrap hidden">
+              <img id="proofImagePreview" alt="Uploaded task proof preview" />
+              <button id="removeImageBtn" type="button" class="btn btn-sm">Remove Image</button>
+            </div>
+          </div>
+
+          <p id="proofErrorMsg" class="error-msg hidden"></p>
+
+          <div class="modal-actions">
+            <button id="cancelProofBtn" type="button" class="btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Claim Points &amp; Complete</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Streak Day Archive Modal -->
+  <div id="dayArchiveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dayArchiveTitle">
+    <div class="window modal-card modal-card-wide">
+      <div class="window-titlebar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <span class="window-title" id="dayArchiveTitle">/streaks/day-log</span>
+        <button id="closeDayArchiveBtn" type="button" class="titlebar-close" aria-label="Close day archive">✕</button>
+      </div>
+
+      <div class="window-body">
+        <div class="day-archive-header">
+          <div>
+            <h3 id="dayArchiveDateHeading" class="day-archive-date">Date</h3>
+            <p id="dayArchiveStats" class="muted-text"></p>
+          </div>
+          <span id="dayArchiveStreakBadge" class="points-pill">+0 Streak Pt</span>
+        </div>
+
+        <div id="dayArchiveList" class="proof-log-list day-archive-scroll"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Proof image viewer">
+    <div class="window lightbox-card">
+      <div class="window-titlebar">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <span class="window-title">/life/proof-viewer</span>
+        <button id="closeLightboxBtn" type="button" class="titlebar-close" aria-label="Close image">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" alt="Full size task proof" />
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

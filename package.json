@@ -1,0 +1,12 @@
+{
+  "name": "finelife",
+  "version": "1.0.0",
+  "description": "Personal real-life RPG task, streak, and proof-log web app with local gitignored user-data storage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
